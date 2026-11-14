@@ -287,3 +287,27 @@ def write_jsonl(rows, path):
 def log_result(result, path):
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
+
+
+# ---------------------------------------------------------------- Evaluation set
+
+CATEGORIES = ["ordinary", "exact_article", "paraphrase", "unanswerable", "adversarial"]
+
+
+def load_questions(path, known_articles=None, split=None, only_filled=True):
+    """Load and validate eval questions (JSONL).
+
+    known_articles: if given, every gold article must be in this set.
+    split: "dev" | "test" | None (both). only_filled: skip empty human placeholders.
+    """
+    rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    for r in rows:
+        assert r["category"] in CATEGORIES and r["source"] in ("machine", "human"), r["id"]
+        assert r["split"] in ("dev", "test"), r["id"]
+        if known_articles is not None:
+            assert set(r["gold_articles"]) <= set(known_articles), (r["id"], r["gold_articles"])
+    if only_filled:
+        rows = [r for r in rows if r["question"].strip()]
+    if split:
+        rows = [r for r in rows if r["split"] == split]
+    return rows
