@@ -1,0 +1,16 @@
+{
+  "embed_model": "bge-m3",
+  "gen_model": "gemma3:4b",
+  "judge_model": null,
+  "chunk_size": 800,
+  "chunk_overlap": 100,
+  "top_k": 5,
+  "retrieval_mode": "dense",
+  "rrf_k": 60,
+  "hybrid_candidates": 50,
+  "bm25_prefix_len": 6,
+  "temperature": 0.0,
+  "num_ctx": 8192,
+  "seed": 20261031,
+  "abstain_text": "Pateiktose Darbo kodekso nuostatose atsakymo nerasta."
+}
