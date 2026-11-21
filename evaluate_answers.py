@@ -35,6 +35,13 @@ index = build_index(chunks, CONFIG, cache_dir="data/processed")
 # Output file and columns
 output_path = Path("answers_dev_results.csv")
 
+# True: discard the existing CSV and regenerate everything.
+# False: resume, skipping (id, mode) pairs that are already saved.
+OVERWRITE = False
+
+if OVERWRITE:
+    output_path.unlink(missing_ok=True)
+
 fields = [
     "id", "mode", "category", "question",
     "gold_answer", "model_answer", "abstained",

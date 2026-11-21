@@ -12,6 +12,13 @@ INPUT = Path("answers_dev_results.csv")
 OUTPUT = Path("answers_dev_judge_test.csv")
 JUDGE_MODEL = "gemma3:4b"
 
+# True: discard the existing test CSV and re-judge everything.
+# False: resume, skipping (id, mode) pairs that are already judged.
+OVERWRITE = False
+
+if OVERWRITE:
+    OUTPUT.unlink(missing_ok=True)
+
 TEST_IDS = {
     "ORD-M01", "ORD-M02",
     "UNA-M01", "UNA-M02",

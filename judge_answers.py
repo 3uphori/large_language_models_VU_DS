@@ -12,6 +12,13 @@ INPUT = Path("answers_dev_results.csv")
 OUTPUT = Path("answers_dev_judged.csv")
 JUDGE_MODEL = "gemma3:4b"
 
+# True: discard the existing judge CSV and re-judge everything.
+# False: resume, skipping (id, mode) pairs that are already judged.
+OVERWRITE = False
+
+if OVERWRITE:
+    OUTPUT.unlink(missing_ok=True)
+
 # Load the same CONFIG used for answer generation
 with open("project.ipynb", encoding="utf-8") as f:
     notebook = json.load(f)
