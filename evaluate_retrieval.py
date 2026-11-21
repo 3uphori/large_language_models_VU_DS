@@ -1,11 +1,9 @@
-from dkfunc import load_questions
-
 import csv
 import ast
 import json
 import re
 from pathlib import Path
-from dkfunc import build_index, retrieve
+import dkfunc
 
 with open("project.ipynb", encoding="utf-8") as f:
     notebook = json.load(f)
@@ -23,7 +21,7 @@ if match is None:
 CONFIG = ast.literal_eval(match.group(1))
 print("Configuration loaded:", CONFIG["retrieval_mode"], CONFIG["top_k"])
 
-questions = load_questions("eval/questions.jsonl", split="dev")
+questions = dkfunc.load_questions("eval/questions.jsonl", split="dev")
 
 print(f"Loaded {len(questions)} DEV questions")
 
@@ -53,7 +51,7 @@ with chunks_path.open(encoding="utf-8") as f:
 
 print(f"Loaded {len(chunks)} chunks")
 
-index = build_index(chunks, CONFIG, cache_dir="data/processed")
+index = dkfunc.build_index(chunks, CONFIG, cache_dir="data/processed")
 print("Index ready")
 
 rows = []
@@ -65,7 +63,7 @@ for mode in ["dense", "bm25", "hybrid"]:
         if not q["gold_articles"]:
             continue
 
-        hits = retrieve(index, q["question"], k=5, mode=mode)
+        hits = dkfunc.retrieve(index, q["question"], k=5, mode=mode)
         metrics = retrieval_metrics(hits, q["gold_articles"])
         results.append(metrics)
 

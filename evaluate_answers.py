@@ -4,8 +4,7 @@ import csv
 import json
 import re
 from pathlib import Path
-
-from dkfunc import load_questions, build_index, answer
+import dkfunc
 
 # Load the same configuration as the main project
 with open("project.ipynb", encoding="utf-8") as f:
@@ -25,22 +24,15 @@ if match is None:
 CONFIG = ast.literal_eval(match.group(1))
 
 # Load DEV questions and chunks
-questions = load_questions("eval/questions.jsonl", split="dev")
+questions = dkfunc.load_questions("eval/questions.jsonl", split="dev")
 
 with open("data/processed/chunks.jsonl", encoding="utf-8") as f:
     chunks = [json.loads(line) for line in f if line.strip()]
 
-index = build_index(chunks, CONFIG, cache_dir="data/processed")
+index = dkfunc.build_index(chunks, CONFIG, cache_dir="data/processed")
 
 # Output file and columns
 output_path = Path("answers_dev_results.csv")
-
-# True: discard the existing CSV and regenerate everything.
-# False: resume, skipping (id, mode) pairs that are already saved.
-OVERWRITE = False
-
-if OVERWRITE:
-    output_path.unlink(missing_ok=True)
 
 fields = [
     "id", "mode", "category", "question",
@@ -87,7 +79,7 @@ for mode in ["dense", "bm25", "hybrid"]:
             flush=True,
         )
 
-        result = answer(
+        result = dkfunc.answer(
             index, q["question"], mode=mode, k=5
         )
 

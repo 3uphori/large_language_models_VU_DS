@@ -6,18 +6,11 @@ import re
 from pathlib import Path
 
 import ollama
-from dkfunc import build_index, retrieve
+import dkfunc
 
 INPUT = Path("answers_dev_results.csv")
 OUTPUT = Path("answers_dev_judged.csv")
 JUDGE_MODEL = "gemma3:4b"
-
-# True: discard the existing judge CSV and re-judge everything.
-# False: resume, skipping (id, mode) pairs that are already judged.
-OVERWRITE = False
-
-if OVERWRITE:
-    OUTPUT.unlink(missing_ok=True)
 
 # Load the same CONFIG used for answer generation
 with open("project.ipynb", encoding="utf-8") as f:
@@ -39,7 +32,7 @@ CONFIG = ast.literal_eval(match.group(1))
 with open("data/processed/chunks.jsonl", encoding="utf-8") as f:
     chunks = [json.loads(line) for line in f if line.strip()]
 
-index = build_index(chunks, CONFIG, cache_dir="data/processed")
+index = dkfunc.build_index(chunks, CONFIG, cache_dir="data/processed")
 
 with INPUT.open(encoding="utf-8-sig", newline="") as f:
     answers = list(csv.DictReader(f))
@@ -73,7 +66,7 @@ for row in answers:
     )
 
     # Reconstruct the evidence supplied to the RAG assistant
-    hits = retrieve(
+    hits = dkfunc.retrieve(
         index,
         row["question"],
         mode=row["mode"],
