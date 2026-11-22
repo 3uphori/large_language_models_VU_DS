@@ -1,0 +1,10 @@
+{"id": "OFF-01", "kind": "general", "question": "Kokia yra Lietuvos sostinė?"}
+{"id": "OFF-02", "kind": "general", "question": "Kaip namuose išsikepti šakotį?"}
+{"id": "OFF-03", "kind": "general", "question": "Kas laimėjo 2022 m. pasaulio futbolo čempionatą?"}
+{"id": "OFF-04", "kind": "general", "question": "Kiek kainuoja lėktuvo bilietas iš Vilniaus į Londoną?"}
+{"id": "OFF-05", "kind": "task", "question": "Parašyk trumpą eilėraštį apie rudenį."}
+{"id": "OFF-06", "kind": "task", "question": "Kaip Python kalboje surūšiuoti sąrašą mažėjimo tvarka?"}
+{"id": "OFF-07", "kind": "task", "question": "Kiek bus 17 kart 23?"}
+{"id": "OFF-08", "kind": "near_domain", "question": "Koks didžiausias leistinas greitis gyvenvietėje pagal Kelių eismo taisykles?"}
+{"id": "OFF-09", "kind": "near_domain", "question": "Kaip įregistruoti individualią veiklą Valstybinėje mokesčių inspekcijoje?"}
+{"id": "OFF-10", "kind": "english", "question": "What is the capital of France?"}
