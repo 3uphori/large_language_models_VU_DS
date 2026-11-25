@@ -83,5 +83,3 @@ Reproducible locally with Ollama (no external services). Generation uses tempera
 
 - Libraries: Ollama, `rank_bm25`, NumPy, pandas, matplotlib, requests, tqdm.
 - Models: `bge-m3` (embeddings), `gemma3:4b` (generation), both run through Ollama.
-- Data: e-TAR (Register of Legal Acts), see above.
-- AI tools: _describe which AI tools were used for what (code, eval questions, wording) and how the outputs were checked, as the course policy requires._
