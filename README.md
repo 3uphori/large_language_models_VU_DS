@@ -68,7 +68,7 @@ All settings live in one `CONFIG` dict in the `setup_config` cell of `project.ip
 ## Limitations
 
 - The Code version is valid only 2026-11-01 to 2026-12-31 and is not updated; this is a coursework system, **not legal advice**.
-- The test set is small (65 questions, 46 answerable), so small differences between modes are not reliable evidence.
+- The test set is small (65 questions), so small differences between modes are not reliable evidence.
 - Rule-based scoring uses regex key-fact checks and can miss correct answers phrased differently;
 - The generator is a local model; Lithuanian answer quality is limited.
 - BM25 uses prefix truncation as a crude stemmer, not a Lithuanian lemmatiser.
