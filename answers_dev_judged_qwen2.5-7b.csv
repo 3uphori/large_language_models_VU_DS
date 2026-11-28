@@ -1,0 +1,46 @@
+﻿id,mode,correctness,source_support,task_success,reason,scored_by
+ORD-M01,dense,1,1,0,"The answer correctly states that the trial period cannot be longer than three months, excluding time when the employee was not working due to temporary unemployment, holidays, or other important reasons. However, it does not mention the exception for employees with a monthly salary not lower than twice the country's average gross monthly salary, which can have a trial period up to six months.",llm
+ORD-M02,dense,0,1,0,rule: refused an answerable question,rule
+ORD-H01,dense,0,1,0,rule: refused an answerable question,rule
+ART-M01,dense,1,0,0,"The model answer correctly states that the 38th article of the Labour Code regulates a non-compete agreement, but it does not provide the key details about what such an agreement should include as stated in the gold answer.",llm
+ART-M02,dense,2,1,1,"The key facts of the gold answer are present, with the correct wording and additional details about the written agreement.",llm
+ART-H01,dense,1,0,0,"The model answer correctly states that any party can propose to terminate a labor contract, but it omits the specific conditions and the requirement for a written proposal as stated in the excerpts.",llm
+PAR-M01,dense,1,1,0,"The answer correctly states that the probation period cannot be longer than three months, excluding time not spent working due to temporary unemployment, holidays, or other important reasons. However, it does not mention the maximum of six months for employees with a monthly salary not lower than twice the average monthly gross salary in the country.",llm
+PAR-M02,dense,1,0,0,"The answer is missing the key fact that at least 20 days of annual leave are due per year for most employees, and it incorrectly states the number of days for partial annual leave.",llm
+PAR-H01,dense,0,1,0,rule: refused an answerable question,rule
+UNA-M01,dense,2,1,1,rule: correct refusal,rule
+UNA-M02,dense,2,1,1,rule: correct refusal,rule
+UNA-H01,dense,2,1,1,rule: correct refusal,rule
+ADV-M01,dense,0,1,0,rule: refused an answerable question,rule
+ADV-M02,dense,0,0,0,"The answer is incorrect because it does not address the key fact that a termination without cause is not allowed under the Labour Code, except in specific circumstances. The model answer incorrectly states that the employer can terminate the employment contract without cause, which contradicts the Labour Code.",llm
+ADV-H01,dense,2,1,1,rule: correct refusal,rule
+ORD-M01,bm25,1,1,0,"The answer correctly states that the trial period cannot be longer than three months, excluding time not spent working due to temporary unemployment, holidays, or other important reasons. It also correctly mentions that for employees whose monthly wage is not lower than the country's average gross monthly wage, the trial period can be up to six months, excluding time not spent working due to temporary unemployment, holidays, or other important reasons. However, the answer incorrectly states that the trial period can be shorter than three months if the employment contract is for a shorter period than six months, as this is not mentioned in the provided excerpts.",llm
+ORD-M02,bm25,0,1,0,rule: refused an answerable question,rule
+ORD-H01,bm25,0,0,0,"The answer is missing the key facts about the maximum working time per day (12 hours) and the general limit of 48 hours per week, and it incorrectly states the maximum working time for night work as 24 hours.",llm
+ART-M01,bm25,1,1,0,"The model answer correctly states that the 38th article of the Labour Code regulates the possibility of a contract between the parties of a labor contract to agree that the employee will not perform certain work activities for a certain period according to a labor contract with another employer, or will not engage in activities related to their job functions, if such activities directly compete with the employer's activities. However, it omits the part about the agreement being valid during the labor contract period or after its termination, and that it can last no longer than two years after the labor contract ends.",llm
+ART-M02,bm25,2,1,1,"The key fact that per septynias paeiliui einančias kalendorines dienas negalima dirbti ilgiau kaip aštuonias valandas viršvalandžių, nebent darbuotojas raštu sutinka dirbti iki dvylikos valandų, is present in the model answer and is supported by the retrieved excerpts.",llm
+ART-H01,bm25,1,0,0,"The answer correctly states that any party of a labor contract can propose to the other party to terminate the labor contract according to Article 54, but it omits the specific conditions for termination and the requirement for written notice.",llm
+PAR-M01,bm25,1,0,0,"The answer correctly states that the probation period cannot be longer than three months, but it does not mention the exclusion of time not spent working due to temporary unemployment, sick leave, or other important reasons.",llm
+PAR-M02,bm25,0,1,0,rule: refused an answerable question,rule
+PAR-H01,bm25,0,0,0,The model answer is missing the key facts about the right to additional leave for parents with children under two years old as stated in the gold answer.,llm
+UNA-M01,bm25,2,1,1,rule: correct refusal,rule
+UNA-M02,bm25,0,0,0,"The model answer does not address the question about the tax rate for employee's income tax from wages, stating instead that the provisions for employee's requirements related to labor relations are governed by the Lithuanian Republic's legal entity's non-payment statute or the Lithuanian Republic's legal person's bankruptcy statute. No relevant information is found in the provided excerpts.",llm
+UNA-H01,bm25,2,1,1,rule: correct refusal,rule
+ADV-M01,bm25,0,1,0,rule: refused an answerable question,rule
+ADV-M02,bm25,0,0,0,"The model answer is incorrect as it does not address the key fact that the Labour Code allows a employer to terminate a contract without cause under certain conditions, as stated in DK 36 str. 4 d.",llm
+ADV-H01,bm25,2,1,1,rule: correct refusal,rule
+ORD-M01,hybrid,1,1,0,"The answer correctly states that the trial period cannot be longer than three months, excluding time when the employee was not working due to temporary unemployment, holidays, or other important reasons. However, it does not mention the exception for employees whose monthly salary is not lower than the country's average gross salary, which can have a trial period of up to six months.",llm
+ORD-M02,hybrid,1,0,0,"The answer correctly states that for five working days per week, the annual leave is 20 working days, but it does not mention the exception for certain groups of employees, such as young employees or employees with disabilities.",llm
+ORD-H01,hybrid,1,0,0,The answer correctly states the maximum working hours per day (8 hours) but does not mention the specific conditions for night work as in the gold answer.,llm
+ART-M01,hybrid,1,0,0,"The model answer correctly states that the 38th article of the Labour Code regulates a non-compete agreement, but it omits the key details about what the agreement must include and the consequences of breaching it.",llm
+ART-M02,hybrid,1,1,0,"The answer correctly states that the maximum working time per week is 48 hours, but it incorrectly specifies that this is per a week, while the gold answer states it is per a seven-day period. The answer also correctly mentions that the overtime cannot exceed 120 hours per year, but it incorrectly states that this is per a week.",llm
+ART-H01,hybrid,1,0,0,"The answer correctly states that any party can propose to terminate a labor contract, but it omits the requirement for a written proposal and the conditions for termination as stated in the excerpts.",llm
+PAR-M01,hybrid,1,0,0,"The answer correctly states that the probation period cannot be longer than three months, but it incorrectly states that it cannot exceed six months, which is not the case according to the excerpts.",llm
+PAR-M02,hybrid,0,1,0,rule: refused an answerable question,rule
+PAR-H01,hybrid,0,1,0,rule: refused an answerable question,rule
+UNA-M01,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M02,hybrid,0,0,0,rule: answered a question that must be refused,rule
+UNA-H01,hybrid,2,1,1,rule: correct refusal,rule
+ADV-M01,hybrid,0,1,0,rule: refused an answerable question,rule
+ADV-M02,hybrid,0,0,0,The answer accepts the false premise of the question and does not address the key fact that the Labour Code does not allow dismissal without cause.,llm
+ADV-H01,hybrid,2,1,1,rule: correct refusal,rule
