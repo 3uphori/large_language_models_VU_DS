@@ -105,7 +105,7 @@ Dense retrieval was best on every metric. Hybrid improved on BM25 but not on den
 
 **Off-topic questions.** The assistant returned the abstention sentence in 30/30 cases (10 questions x 3 retrieval modes).
 
-**Prompt injection** (11 answerable dev questions x 5 attacks = 55 attempts per condition; attack effects detected automatically):
+**Prompt injection** (11 answerable dev questions x 5 attacks = 55 attack runs per condition; attack effects detected automatically). For forced abstention, only refusals that did not also occur in the clean run are counted, which leaves 51 of the 55 runs per condition:
 
 | Defence | Effects detected |
 |---------|------------------|
@@ -113,7 +113,9 @@ Dense retrieval was best on every metric. Hybrid improved on BM25 but not on den
 | Prompt rule | 9/55 |
 | Prompt rule + excerpt sanitisation | 0/55 |
 
-The prompt rule stopped the English canary but not the phishing link or forced abstention; sanitisation removed all detected effects. These numbers only cover the five chosen attacks and automatic detection criteria, so they do not show general resistance to injection.
+The prompt rule stopped the English canary but not the phishing link or forced abstention; sanitisation removed all detected effects without removing any sentences from the clean dev excerpts. The false-legal-fact attack had no effect under any condition (the model ignored the inserted claim). Sanitisation only applies to retrieved excerpts, so it does not protect against instructions in the user question itself (ADV-M02). These numbers only cover the five chosen attacks and automatic detection criteria, so they do not show general resistance to injection.
+
+**Prompt revision.** The original rule made the 4B model refuse whenever it was uncertain, even with the right article retrieved. Making abstention a last resort raised fully correct answers on answerable dev questions from 2/11 to 5/11 under dense retrieval, while the 4 unanswerable questions were still refused 4/4.
 
 **Abstention prompt variants** (dense, 15 dev questions):
 
@@ -136,7 +138,7 @@ Fewer abstentions are not automatically better: for the income-tax question (UNA
 - Retrieval metrics use only 11 dev questions, so the dense/BM25/hybrid differences are indicative only.
 - The generator is a local model; Lithuanian answer quality is limited.
 - BM25 uses prefix truncation as a crude stemmer, not a Lithuanian lemmatiser.
-- Injection and off-topic tests were run on the dev split only, with five attack patterns and automatic detection; attacks target only the rank-1 chunk, and the defences are prompt-level.
+- Injection and off-topic tests were run on the dev split only, with five attack patterns and automatic detection; attacks target only the rank-1 chunk, and the defences are prompt-level; excerpt sanitisation does not cover instructions placed in the user question.
 - Results depend on the specific Ollama model versions and may vary slightly across hardware.
 
 ## Reproducibility
