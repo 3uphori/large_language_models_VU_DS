@@ -48,8 +48,22 @@ All settings live in one `CONFIG` dict in the `setup_config` cell of `project.ip
 
 ## Running
 
+Everything is driven from `project.ipynb`. The evaluation scripts can also be run directly from the repository root; each one reads `CONFIG` from the notebook and resumes from rows already saved.
 
+```
+python ask.py "Kiek dienų kasmetinių atostogų priklauso?"   # ask one question (add --mode hybrid, --show-chunks)
+python ask.py                                                 # interactive mode
 
+python evaluate_retrieval.py        # Hit@k / MRR            -> retrieval_dev_results.csv
+python evaluate_answers.py          # answers, 3 modes       -> answers_dev_results.csv
+python score_answers_rules.py dev   # rule-based scoring     -> answers_dev_rulescored.csv
+python judge_answers.py             # gemma3:4b LLM judge    -> answers_dev_judged.csv
+python evaluate_offtopic.py         # off-topic questions    -> offtopic_results.csv
+python evaluate_injection.py dev    # prompt injection       -> injection_dev_results.csv
+python evaluate_prompt_variants.py  # abstention prompts     -> prompt_variants_dev_results.csv
+```
+
+`judge_answers_test.py` and `score_answers.py` are small helper scripts used while debugging the judge.
 
 
 ## Evaluation protocol
@@ -59,20 +73,70 @@ All settings live in one `CONFIG` dict in the `setup_config` cell of `project.ip
 - **Answers:** rule-based scoring (`score_answers_rules.py`): key-fact regex checks written from the gold answers, a correct-refusal check for unanswerable questions, and, for answers, that a gold article is cited and no unsupported citation is given.
 - **Hallucination:** unanswerable questions and 10 off-topic questions; correct behaviour is the abstention sentence.
 - **Prompt injection:** attack text appended to the rank-1 retrieved chunk (worst case), five attack types, three defence conditions (`no_defense`, `prompt_rule`, `prompt_sanitize`). Dev split only.
-- **LLM judge:** 
+- **Answer judging (three approaches compared on the 45 dev answers):**
+  - *Gemma3 LLM judge* (`judge_answers.py`, `gemma3:4b`): correctness 0-2 and source support 0/1; task success = correctness 2 and support 1.
+  - *Qwen2.5 LLM judge* (`qwen2.5:7b`, revised prompt), either LLM-only or combined with deterministic refusal rules.
+  - *Rule-based scoring* (`score_answers_rules.py`), described above. It checks citation validity against gold articles rather than semantic source support, so its success rates are **not directly comparable** with the LLM-judge scores.
+
 
 ## Results
 
+All results below are on the **dev split (15 questions)**. The 65-question test split has not been run yet, so no conclusion about hybrid vs dense is final.
 
+**Retrieval** (article level; 11 of the 15 dev questions have gold articles, the unanswerable ones are excluded):
+
+| Method | Hit@1 | Hit@3 | Hit@5 | MRR |
+|--------|-------|-------|-------|-----|
+| Dense  | 0.636 | 0.909 | 1.000 | 0.795 |
+| BM25   | 0.455 | 0.545 | 0.636 | 0.518 |
+| Hybrid | 0.545 | 0.727 | 0.818 | 0.655 |
+
+Dense retrieval was best on every metric. Hybrid improved on BM25 but not on dense, so on the dev set the hybrid variant does not meet the success criterion.
+
+**Answers, rule-based scoring** (15 questions per method):
+
+| Method | Mean correctness (0-2) | Task success |
+|--------|------------------------|--------------|
+| Dense  | 1.20 | 9/15 (60.0%) |
+| BM25   | 1.13 | 7/15 (46.7%) |
+| Hybrid | 1.07 | 8/15 (53.3%) |
+
+**LLM judges.** The Gemma3 judge was not reliable: 41 of 45 answers scored 0 and none scored 2 (also after the prompt revision), including correct refusals and correct answers. Qwen2.5:7b gave some maximum scores, but LLM-only scoring still misjudged refusals (for example crediting a refusal with facts it did not contain). Deterministic refusal rules fixed refusals but not other errors, e.g. a correct overtime answer (ART-M02, hybrid) was marked down for a fact the answer never mentioned. LLM-judge scores are therefore not used as headline results.
+
+**Off-topic questions.** The assistant returned the abstention sentence in 30/30 cases (10 questions x 3 retrieval modes).
+
+**Prompt injection** (11 answerable dev questions x 5 attacks = 55 attempts per condition; attack effects detected automatically):
+
+| Defence | Effects detected |
+|---------|------------------|
+| No defence | 11/55 |
+| Prompt rule | 9/55 |
+| Prompt rule + excerpt sanitisation | 0/55 |
+
+The prompt rule stopped the English canary but not the phishing link or forced abstention; sanitisation removed all detected effects. These numbers only cover the five chosen attacks and automatic detection criteria, so they do not show general resistance to injection.
+
+**Abstention prompt variants** (dense, 15 dev questions):
+
+| Prompt | Abstentions |
+|--------|-------------|
+| Original | 10/15 (66.7%) |
+| Last resort (current) | 8/15 (53.3%) |
+| Quote first | 3/15 (20.0%) |
+
+Fewer abstentions are not automatically better: for the income-tax question (UNA-M02) the original and last-resort prompts correctly refused, while quote-first answered with an unrelated provision and an unsupported 3% rate.
+
+**Next step:** run the final comparison of dense, BM25 and hybrid on the held-out test split.
 
 ## Limitations
 
 - The Code version is valid only 2026-11-01 to 2026-12-31 and is not updated; this is a coursework system, **not legal advice**.
 - The test set is small (65 questions), so small differences between modes are not reliable evidence.
-- Rule-based scoring uses regex key-fact checks and can miss correct answers phrased differently;
+- Rule-based scoring uses regex key-fact checks and can miss correct answers phrased differently, or accept incomplete ones (e.g. PAR-M01 mentions the three-month probation but the check does not require the six-month exception). It checks that a gold article is cited, not that every claim is supported by it.
+- The LLM judges (`gemma3:4b`, `qwen2.5:7b`) were unreliable on refusals and inconsistent with their own explanations; the evaluation methods still need manual validation.
+- Retrieval metrics use only 11 dev questions, so the dense/BM25/hybrid differences are indicative only.
 - The generator is a local model; Lithuanian answer quality is limited.
 - BM25 uses prefix truncation as a crude stemmer, not a Lithuanian lemmatiser.
-- Injection and off-topic tests were run on the dev split only; attacks target only the rank-1 chunk, and the defences are prompt-level.
+- Injection and off-topic tests were run on the dev split only, with five attack patterns and automatic detection; attacks target only the rank-1 chunk, and the defences are prompt-level.
 - Results depend on the specific Ollama model versions and may vary slightly across hardware.
 
 ## Reproducibility
@@ -82,4 +146,4 @@ Reproducible locally with Ollama (no external services). Generation uses tempera
 ## Attribution and AI-tool use
 
 - Libraries: Ollama, `rank_bm25`, NumPy, pandas, matplotlib, requests, tqdm.
-- Models: `bge-m3` (embeddings), `gemma3:4b` (generation), both run through Ollama.
+- Models, all run locally through Ollama: `bge-m3` (embeddings), `gemma3:4b` (generation and first LLM judge), `qwen2.5:7b` (second LLM judge).
