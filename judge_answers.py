@@ -10,8 +10,6 @@ import ollama
 import dkfunc
 
 # Usage: python judge_answers.py [dev|test] [judge_model]   (default: dev qwen2.5:7b)
-# The judge should not be the generator (gemma3:4b): a model scoring its own answers is biased,
-# and gemma3:4b failed validation (it never gave correctness 2 and scored correct refusals 0).
 STAGE = sys.argv[1] if len(sys.argv) > 1 else "dev"
 JUDGE_MODEL = sys.argv[2] if len(sys.argv) > 2 else "qwen2.5:7b"
 JUDGE_SLUG = re.sub(r"[^A-Za-z0-9.]+", "-", JUDGE_MODEL)

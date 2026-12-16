@@ -4,6 +4,8 @@ Rule 3 of dkfunc.system_prompt is swapped for each variant; everything else stay
     original        the template's rule: "If the excerpts do not contain the answer, reply exactly ..."
     last_resort     the current rule (fix 1): abstain only if NONE of the excerpts relate
     quote_first     last_resort + output format: quote the best sentence (ŠALTINIS), then answer (ATSAKYMAS)
+    fact_check      draft: answer when an excerpt states the requested fact, abstain when the excerpts
+                    only mention the topic
 
 Output: prompt_variants_dev_results.csv (resumes from rows already saved); scored with
 score_answers_rules.score_frame in the notebook (section 13).
@@ -48,6 +50,14 @@ def with_rule3(rule):
 ORIGINAL = '3. If the excerpts do not contain the answer, reply exactly: "{a}"'
 LAST_RESORT = ('3. Abstain only as a last resort. If at least one excerpt is relevant to the question, answer from it, '
                'even partially, and say what is missing. Only if NONE of the excerpts relate to the question, reply exactly: "{a}"')
+FACT_CHECK = (
+    '3. Before answering, check whether any excerpt states the specific fact the question asks for '
+    '(a number, duration, condition, right or obligation).\n'
+    '   - If yes: answer from that excerpt with its citation, even if other parts of the question are not '
+    'covered, and say briefly what is missing.\n'
+    '   - If the excerpts only mention the topic but do not state the requested fact, or no excerpt relates '
+    'to the question, reply exactly: "{a}"'
+)
 
 
 def quote_first(abstain_text):
@@ -58,7 +68,8 @@ Output format (always):
 ATSAKYMAS: the answer based on that sentence, with citations. If ŠALTINIS is "nėra", write exactly: "{abstain_text}"'''
 
 
-VARIANTS = {"original": with_rule3(ORIGINAL), "last_resort": with_rule3(LAST_RESORT), "quote_first": quote_first}
+VARIANTS = {"original": with_rule3(ORIGINAL), "last_resort": with_rule3(LAST_RESORT), "quote_first": quote_first,
+            "fact_check": with_rule3(FACT_CHECK)}
 
 questions = dkfunc.load_questions("eval/questions.jsonl", split="dev")
 with open("data/processed/chunks.jsonl", encoding="utf-8") as f:
