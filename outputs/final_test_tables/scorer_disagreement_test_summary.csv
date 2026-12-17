@@ -1,0 +1,4 @@
+﻿mode,n_answers,both_success,rule_only_success,qwen_rules_only_success,both_failure,success_agreement_pct
+dense,65,25,23,1,16,63.1
+bm25,65,25,17,1,22,72.3
+hybrid,65,24,22,2,17,63.1

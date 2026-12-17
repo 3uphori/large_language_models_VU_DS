@@ -1,0 +1,4 @@
+﻿mode,n_answers,rule_success_n,rule_success_pct,rule_mean_correctness_0_2,qwen_rules_success_n,qwen_rules_success_pct,qwen_rules_mean_correctness_0_2,qwen_rules_source_support_n,qwen_rules_source_support_pct,qwen_llm_n,refusal_rule_n
+dense,65,48,73.8,1.615,26,40.0,1.292,51,78.5,43,22
+bm25,65,42,64.6,1.385,26,40.0,1.215,44,67.7,42,23
+hybrid,65,46,70.8,1.569,26,40.0,1.308,48,73.8,45,20

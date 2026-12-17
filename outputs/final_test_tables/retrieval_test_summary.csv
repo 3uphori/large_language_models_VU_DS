@@ -1,0 +1,4 @@
+﻿mode,n_gold_questions,hit_at_1_n,hit_at_1_pct,hit_at_3_n,hit_at_3_pct,hit_at_5_n,hit_at_5_pct,mrr
+dense,47,35,74.5,38,80.9,43,91.5,0.799
+bm25,47,26,55.3,33,70.2,33,70.2,0.621
+hybrid,47,33,70.2,40,85.1,42,89.4,0.78
