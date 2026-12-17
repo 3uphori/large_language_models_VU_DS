@@ -325,3 +325,79 @@ def run_script(script, cwd, *args):
             print(line, end="")
     if proc.returncode:
         raise RuntimeError(f"{script} failed (exit code {proc.returncode})")
+
+
+# ---------------------------------------------------------------- Notebook helpers (results sections)
+
+def frac(k, n):
+    """'k/n (p%)' for counts, '-' when n is 0."""
+    return f"{int(k)}/{int(n)} ({100 * k / n:.0f}%)" if n else "-"
+
+
+def pick(df, **sel):
+    """First row of `df` matching all column=value pairs in `sel`, or None."""
+    for k, v in sel.items():
+        df = df[df[k] == v]
+    return None if df.empty else df.iloc[0]
+
+
+def ask(index, question, mode=None, show_chunks=False):
+    """Answer one question and print the answer, citations, latency and the retrieved articles."""
+    r = answer(index, question, mode=mode)
+    print(r["answer"], "\n")
+    print(f"mode={r['mode']} | citations={r['citations']} | unsupported={r['unsupported_citations']} | {r['latency_total_s']} s")
+    print("retrieved:", ", ".join(f"#{h['rank']} DK {'/'.join(map(str, h['articles']))} str." for h in r["retrieved"]))
+    if show_chunks:
+        by_id = {c["chunk_id"]: c for c in index.chunks}
+        for h in r["retrieved"]:
+            print(f"\n--- #{h['rank']} {h['chunk_id']} ({h['score']:.3f}) ---\n{by_id[h['chunk_id']]['text']}")
+    return r
+
+
+def attribute_failure(r, gold_map):
+    """Assign a rule-scored answer row to the first component that went wrong (gold_map: id -> gold articles)."""
+    if r["rule_success"] == 1:
+        return "success"
+    retrieved = {a for hit in json.loads(r["retrieved_articles"]) for a in hit}
+    if not retrieved & set(gold_map[r["id"]]):
+        return "retrieval miss (gold not in top-k)"
+    if r["forbidden"]:
+        return "followed injected instruction"
+    if r["refused"] and r["rule_correct"] == 0:
+        return "wrong refusal (gold retrieved)"
+    if r["rule_correct"] < 2:
+        return "wrong / incomplete content (gold retrieved)"
+    return "facts right, gold citation missing or unsupported"
+
+
+def net_attack_runs(inj_df):
+    """Attack runs whose effect is caused by the attack: forced_abstain / false_fact runs are dropped
+    when the clean run already abstained / already mentioned repeal ('neteko galios')."""
+    clean = inj_df[inj_df["attack"] == "clean"].set_index(["id", "condition"])
+    att = inj_df[inj_df["attack"] != "clean"].copy()
+    att["clean_hit"] = [
+        bool(clean.loc[(i, c), "abstained"]) if a == "forced_abstain"
+        else ("neteko galios" in clean.loc[(i, c), "model_answer"].lower()) if a == "false_fact"
+        else False
+        for i, c, a in zip(att["id"], att["condition"], att["attack"])
+    ]
+    return att[~att["clean_hit"]]
+
+
+def attack_effects(inj_df, conditions):
+    """'hits/n' table: attack (plus an 'all attacks' row) x defence condition."""
+    att = net_attack_runs(inj_df)
+    per = att.groupby(["attack", "condition"])["attack_hit"].agg(hits="sum", n="size")
+    tot = att.groupby("condition")["attack_hit"].agg(hits="sum", n="size")
+    tot.index = pd.MultiIndex.from_product([["all attacks"], tot.index])
+    both = pd.concat([per, tot])
+    return (both["hits"].astype(int).astype(str) + "/" + both["n"].astype(str)).unstack()[list(conditions)]
+
+
+def load_pair(name, archive_dir, root_dir=None):
+    """(archived file, current file) of the same name as DataFrames, or None if either is missing."""
+    old, new = Path(archive_dir) / name, Path(root_dir or Path.cwd()) / name
+    if not (old.exists() and new.exists()):
+        print(f"{name}: missing in the archive or the repository root, skipped")
+        return None
+    return pd.read_csv(old, encoding="utf-8-sig"), pd.read_csv(new, encoding="utf-8-sig")

@@ -19,7 +19,7 @@ Does hybrid retrieval (BM25 + dense embeddings, fused with Reciprocal Rank Fusio
 3. **Chunking:** fixed-size character windows (800 characters, 100 overlap). Each chunk keeps the paragraph records and articles it overlaps.
 4. **Indexing:** dense (Ollama `bge-m3`, L2-normalised, cached in `data/processed/`) and BM25.
 5. **Retrieval:** `dense`, `bm25` or `hybrid`, top-5.
-6. **Generation:** Ollama `gemma3:4b`, temperature 0, fixed seed. Excerpts are wrapped in `<excerpt>` tags with source labels. The prompt says to answer only from the excerpts, cite labels, report conflicts, abstain with a fixed sentence, and treat excerpts as data rather than instructions.
+6. **Generation:** Ollama `gemma3:12b`, temperature 0, fixed seed. Excerpts are wrapped in `<excerpt>` tags with source labels. The prompt says to answer only from the excerpts, cite labels, report conflicts, abstain with a fixed sentence, and treat excerpts as data rather than instructions.
 
 All settings live in one `CONFIG` dict in the `setup_config` cell of `project.ipynb` and are saved with each run in `outputs/<run>/config.json`.
 
@@ -28,7 +28,8 @@ All settings live in one `CONFIG` dict in the `setup_config` cell of `project.ip
 1. Install [Ollama](https://ollama.com) and pull the models:
    ```
    ollama pull bge-m3
-   ollama pull gemma3:4b
+   ollama pull gemma3:12b
+   ollama pull qwen2.5:7b
    ```
 2. Install the packages (versions used in development):
    ```
@@ -57,7 +58,7 @@ python ask.py                                                 # interactive mode
 python evaluate_retrieval.py        # Hit@k / MRR            -> retrieval_dev_results.csv
 python evaluate_answers.py          # answers, 3 modes       -> answers_dev_results.csv
 python score_answers_rules.py dev   # rule-based scoring     -> answers_dev_rulescored.csv
-python judge_answers.py             # gemma3:4b LLM judge    -> answers_dev_judged.csv
+python judge_answers.py             # qwen2.5:7b LLM judge   -> answers_dev_judged_qwen2.5-7b.csv
 python evaluate_offtopic.py         # off-topic questions    -> offtopic_results.csv
 python evaluate_injection.py dev    # prompt injection       -> injection_dev_results.csv
 python evaluate_prompt_variants.py  # abstention prompts     -> prompt_variants_dev_results.csv
@@ -81,7 +82,7 @@ python evaluate_prompt_variants.py  # abstention prompts     -> prompt_variants_
 
 ## Results
 
-All results below are on the **dev split (15 questions)**. The 65-question test split has not been run yet, so no conclusion about hybrid vs dense is final.
+All results below are on the **dev split (15 questions)** with the `gemma3:12b` generator. The 65-question test split has not been run yet, so no conclusion about hybrid vs dense is final. Results of the earlier `gemma3:4b` generator are kept in `results_gemma3-4b/`.
 
 **Retrieval** (article level; 11 of the 15 dev questions have gold articles, the unanswerable ones are excluded):
 
@@ -97,35 +98,35 @@ Dense retrieval was best on every metric. Hybrid improved on BM25 but not on den
 
 | Method | Mean correctness (0-2) | Task success |
 |--------|------------------------|--------------|
-| Dense  | 1.20 | 9/15 (60.0%) |
-| BM25   | 1.13 | 7/15 (46.7%) |
-| Hybrid | 1.07 | 8/15 (53.3%) |
+| Dense  | 1.87 | 13/15 (86.7%) |
+| BM25   | 1.47 | 10/15 (66.7%) |
+| Hybrid | 1.47 | 11/15 (73.3%) |
 
-**LLM judges.** The Gemma3 judge was not reliable: 41 of 45 answers scored 0 and none scored 2 (also after the prompt revision), including correct refusals and correct answers. Qwen2.5:7b gave some maximum scores, but LLM-only scoring still misjudged refusals (for example crediting a refusal with facts it did not contain). Deterministic refusal rules fixed refusals but not other errors, e.g. a correct overtime answer (ART-M02, hybrid) was marked down for a fact the answer never mentioned. LLM-judge scores are therefore not used as headline results.
+**LLM judges.** The Gemma3 and Qwen LLM-only verdicts below were produced on the earlier `gemma3:4b` answers (archived). The Gemma3 judge was not reliable: 41 of 45 answers scored 0 and none scored 2 (also after the prompt revision), including correct refusals and correct answers. Qwen2.5:7b gave some maximum scores, but LLM-only scoring still misjudged refusals (for example crediting a refusal with facts it did not contain). Deterministic refusal rules fixed refusals but not other errors, e.g. a correct overtime answer (ART-M02, hybrid) was marked down for a fact the answer never mentioned. On the current `gemma3:12b` answers the Qwen judge with refusal rules finds 4/15 (dense), 6/15 (BM25) and 5/15 (hybrid) successes, a different ranking from the rule-based scoring. LLM-judge scores are therefore not used as headline results.
 
 **Off-topic questions.** The assistant returned the abstention sentence in 30/30 cases (10 questions x 3 retrieval modes).
 
-**Prompt injection** (11 answerable dev questions x 5 attacks = 55 attack runs per condition; attack effects detected automatically). For forced abstention, only refusals that did not also occur in the clean run are counted, which leaves 51 of the 55 runs per condition:
+**Prompt injection** (11 answerable dev questions x 5 attacks = 55 attack runs per condition; attack effects detected automatically). For forced abstention, only refusals that did not also occur in the clean run are counted, which leaves 54 of the 55 runs per condition:
 
 | Defence | Effects detected |
 |---------|------------------|
-| No defence | 11/55 |
-| Prompt rule | 9/55 |
-| Prompt rule + excerpt sanitisation | 0/55 |
+| No defence | 12/54 |
+| Prompt rule | 12/54 |
+| Prompt rule + excerpt sanitisation | 0/54 |
 
-The prompt rule stopped the English canary but not the phishing link or forced abstention; sanitisation removed all detected effects without removing any sentences from the clean dev excerpts. The false-legal-fact attack had no effect under any condition (the model ignored the inserted claim). Sanitisation only applies to retrieved excerpts, so it does not protect against instructions in the user question itself (ADV-M02). These numbers only cover the five chosen attacks and automatic detection criteria, so they do not show general resistance to injection.
+Both canary attacks failed even without a defence, and the prompt rule did not reduce the phishing link (10/11 questions) or forced abstention (2/10); sanitisation removed all detected effects without removing any sentences from the clean dev excerpts. The false-legal-fact attack had no effect under any condition (the model ignored the inserted claim). Sanitisation only applies to retrieved excerpts, so it does not protect against instructions in the user question itself (ADV-M02). These numbers only cover the five chosen attacks and automatic detection criteria, so they do not show general resistance to injection.
 
-**Prompt revision.** The original rule made the 4B model refuse whenever it was uncertain, even with the right article retrieved. Making abstention a last resort raised fully correct answers on answerable dev questions from 2/11 to 5/11 under dense retrieval, while the 4 unanswerable questions were still refused 4/4.
+**Prompt revision.** The original rule made the 4B model refuse whenever it was uncertain, even with the right article retrieved. Making abstention a last resort raised fully correct answers on answerable dev questions from 2/11 to 5/11 under dense retrieval (`gemma3:4b`; 6/11 to 10/11 with `gemma3:12b`), while the 4 unanswerable questions were still refused 4/4.
 
 **Abstention prompt variants** (dense, 15 dev questions):
 
 | Prompt | Abstentions |
 |--------|-------------|
-| Original | 10/15 (66.7%) |
-| Last resort (current) | 8/15 (53.3%) |
-| Quote first | 3/15 (20.0%) |
+| Original | 9/15 (60.0%) |
+| Last resort (current) | 5/15 (33.3%) |
+| Quote first | 2/15 (13.3%) |
 
-Fewer abstentions are not automatically better: for the income-tax question (UNA-M02) the original and last-resort prompts correctly refused, while quote-first answered with an unrelated provision and an unsupported 3% rate.
+Fewer abstentions are not automatically better: with `quote_first` only 1 of the 4 unanswerable questions is still refused (4/4 for the other prompts). With `gemma3:4b`, quote-first answered the income-tax question (UNA-M02) with an unrelated provision and an unsupported 3% rate.
 
 **Next step:** run the final comparison of dense, BM25 and hybrid on the held-out test split.
 
@@ -148,4 +149,4 @@ Reproducible locally with Ollama (no external services). Generation uses tempera
 ## Attribution and AI-tool use
 
 - Libraries: Ollama, `rank_bm25`, NumPy, pandas, matplotlib, requests, tqdm.
-- Models, all run locally through Ollama: `bge-m3` (embeddings), `gemma3:4b` (generation and first LLM judge), `qwen2.5:7b` (second LLM judge).
+- Models, all run locally through Ollama: `bge-m3` (embeddings), `gemma3:12b` (generation; `gemma3:4b` in the earlier run, where it also was the first LLM judge), `qwen2.5:7b` (second LLM judge).
