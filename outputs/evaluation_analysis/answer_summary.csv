@@ -1,0 +1,7 @@
+﻿stage,mode,n_questions,n_answerable,n_unanswerable,rule_success_count,rule_success_rate,answerable_rule_success_rate,wrong_refusal_count,wrong_refusal_rate,unanswerable_refused_count,unanswerable_refusal_rate,mean_latency_s
+dev,bm25,15,11,4,10,0.6667,0.5455,2,0.1818,4,1.0,19.356
+dev,dense,15,11,4,13,0.8667,0.8182,1,0.0909,4,1.0,21.594
+dev,hybrid,15,11,4,11,0.7333,0.6364,2,0.1818,4,1.0,17.434
+test,bm25,65,47,18,42,0.6462,0.5532,6,0.1277,16,0.8889,25.661
+test,dense,65,47,18,48,0.7385,0.6809,5,0.1064,16,0.8889,31.567
+test,hybrid,65,47,18,46,0.7077,0.6596,3,0.0638,15,0.8333,21.852

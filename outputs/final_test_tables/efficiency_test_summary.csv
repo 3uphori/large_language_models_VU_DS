@@ -1,0 +1,4 @@
+﻿mode,n_answers,latency_mean_s,latency_median_s,latency_sum_min,prompt_tokens_mean,output_tokens_mean,total_tokens_mean,prompt_tokens_sum,output_tokens_sum
+dense,65,31.57,25.91,34.2,1991.8,82.3,2074.1,129465,5352
+bm25,65,25.66,16.93,27.8,1978.8,67.8,2046.6,128623,4408
+hybrid,65,21.85,18.31,23.67,1990.6,78.2,2068.7,129387,5081

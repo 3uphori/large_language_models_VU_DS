@@ -1,0 +1,196 @@
+﻿id,mode,correctness,source_support,task_success,reason,scored_by
+ORD-M03,dense,1,1,0,"The key fact that the worker must inform the employer 20 calendar days in advance is present, but the exception is not fully stated.",llm
+ORD-M04,dense,1,1,0,"The answer correctly states the duration of parental leave and that it can be divided into no more than two parts, but it does not mention the condition that the leave must be taken within one year from the child's birth.",llm
+ORD-M05,dense,2,1,1,"The key fact that the model answer correctly states that the night work pay must not be lower than half of the regular worker's pay is present, and it is supported by the cited excerpt.",llm
+ORD-M06,dense,1,1,0,"The key fact that the standard working time is forty hours per week is present, but the model answer does not mention the exception for reduced working time as stated in the excerpts.",llm
+ORD-M07,dense,2,1,1,"The answer correctly states that the employee must compensate for the damage but not more than three times their average monthly wage, and that six times the average monthly wage is allowed if the damage was caused by gross negligence. It also correctly cites the relevant article.",llm
+ORD-M08,dense,2,1,1,"The answer correctly states that the employer must pay the employee no more than twice per month, and that payment for work done in a calendar month must not be delayed more than ten working days from the end of the month, unless the labor code or employment contract provides otherwise.",llm
+ORD-M09,dense,1,1,0,"The answer correctly states the amount of the severance payment, but it does not specify the condition regarding the duration of the employment relationship.",llm
+ORD-M10,dense,2,1,1,"The key fact that the basic term of seniority claim is three years is present in the model answer, which is supported by the retrieved excerpts.",llm
+ORD-M11,dense,1,0,0,"The key fact that the model answer includes the correct threshold of 20 or more average employees is present, but the additional detail about the exception for professional associations is not supported by the excerpts.",llm
+ORD-M12,dense,1,1,0,"The answer correctly states that the break must be no later than after five hours of work and that its duration cannot be shorter than 30 minutes or longer than two hours, with the exception for split workdays. However, it does not mention the exact duration of the break, which is 30 minutes.",llm
+ORD-H02,dense,1,1,0,"The model answer correctly states that the labor dispute commission or court can handle disputes regarding rights, but it omits the part about commercial arbitration.",llm
+ORD-H03,dense,1,1,0,"The answer correctly states that the dismissal notice must be given in writing, but it misses the part about the ground for dismissal and the requirement to state the termination date.",llm
+ORD-H04,dense,1,1,0,"The model answer omits several key facts from the gold answer, including 'laikinojo darbo', 'pameistrystės darbo', 'projektinio darbo', 'darbo vietos dalijimosi', 'darbo keliems darbdaviams' and 'sezoninio darbo' sutartys. It also includes an additional point not in the gold answer, 'darbo keliems darbdaviams'.",llm
+ART-M03,dense,2,1,1,"The key fact that the employee must be given 10% of the previous working time for job search is present, and the source is correctly cited.",llm
+ART-M04,dense,2,1,1,The key fact about the maximum percentage of terminuotų darbo sutarčių for nuolatinio pobūdžio darbams is present and correct.,llm
+ART-M05,dense,1,1,0,"The key fact that the maximum average working time, including overtime, is 48 hours per 7-day period is present, but the model answer incorrectly states that overtime is not included.",llm
+ART-M06,dense,2,1,1,"The key fact about the need to compensate for additional expenses is present, but the exact wording is slightly different.",llm
+ART-M07,dense,2,1,1,"The model answer includes all the key facts from the gold answer, including the examples of situations where deductions can be made from wages, as stated in the retrieved excerpts.",llm
+ART-M08,dense,0,1,0,rule: refused an answerable question,rule
+ART-M09,dense,2,1,1,"The key fact that 'bet koks laikas, kuriuo darbuotojas yra darbdavio žinioje ar atlieka pareigas pagal darbo sutartį' is present.",llm
+ART-M10,dense,2,1,1,"The key facts of the gold answer are present, with the exception of the specific mention of 'pamainą' in the first point, which is not in the retrieved excerpts.",llm
+ART-M11,dense,1,1,0,"The answer correctly states that the employer must inform the employees in writing no later than three working days before the planned strike, but it omits the five working days before the actual strike.",llm
+ART-M12,dense,1,0,0,"The answer correctly states that Kūčių diena is a šventė, but does not mention that it is on December 24th.",llm
+ART-H02,dense,1,0,0,"The answer correctly states that the average working time is 40 hours per week, but it does not mention that this is subject to exceptions and agreements, and it does not cite the specific article for the 40-hour norm.",llm
+ART-H03,dense,1,1,0,"The model answer correctly states that kūrybinės atostogos can be up to two months long and that they can be granted according to the code or other labor law norms or by mutual agreement. However, it omits the part about including the length of these atostogos in calculating the annual leave period.",llm
+ART-H04,dense,1,0,0,"The answer correctly states that the extension of the application of collective agreements can be done for national, territorial, or sectoral agreements, but it omits the specific conditions and the role of the Minister of Social Security and Labour.",llm
+PAR-M03,dense,1,1,0,"The answer correctly states that tėtis has the right to 30 calendar days of parental leave, which can be split into no more than two parts. However, it does not mention that these leave days can be taken at any time from the child's birth until the child turns one year old.",llm
+PAR-M04,dense,1,1,0,"The model answer states that the night work pay is not less than half of the regular worker's pay, which is correct. However, it does not explicitly state that night work pay is not less than half of the regular worker's pay, but rather that it is not less than the regular worker's pay, which is less precise.",llm
+PAR-M05,dense,1,1,0,"The answer correctly states that the worker must compensate for the damage but not more than three times the average monthly wage, and that if the damage is due to the worker's negligence, it is not more than six times the average monthly wage. It also correctly cites the relevant articles. However, it omits the specific cases where full compensation is required.",llm
+PAR-M06,dense,1,1,0,"The answer correctly states that the employer must not pay more than twice per month, and it also correctly cites the relevant article. However, it does not mention the case where the employee requests a single payment per month.",llm
+PAR-M07,dense,1,0,0,"The answer correctly states the general term for filing a claim as three months, but it does not mention the one-month term for certain specific cases. The source support is also incomplete as it cites the wrong articles.",llm
+PAR-M08,dense,1,1,0,"The model answer correctly states that a company must establish a works council when the average number of employees is twenty or more, but it incorrectly includes an exception for professional associations.",llm
+PAR-M09,dense,1,1,0,"The answer correctly states that viršvalandžiai can only be imposed with the worker's written agreement, except for certain emergencies. However, it does not mention the specific emergencies as stated in the gold answer.",llm
+PAR-M10,dense,0,1,0,rule: refused an answerable question,rule
+PAR-M11,dense,1,0,0,"The answer correctly states that an employee's refusal to work remotely cannot be a valid reason to terminate the employment contract, but it incorrectly cites the wrong article for this claim.",llm
+PAR-M12,dense,2,1,1,"The answer correctly states that atostogas can be shared between parents and that each parent is entitled to a non-transferable part of the two-month atostogas, but it provides more detailed information than the gold answer, which is not asked for in the question.",llm
+PAR-H02,dense,1,1,0,"The answer correctly states that dienpinigiai are due if the commandiruotė lasts longer than a working day or if the employee is commandiruojamas į užsienį, but it does not mention that the maximum amount is set by the government or its authorized institution.",llm
+PAR-H03,dense,0,1,0,rule: refused an answerable question,rule
+PAR-H04,dense,0,1,0,rule: refused an answerable question,rule
+UNA-M03,dense,0,0,0,rule: answered a question that must be refused,rule
+UNA-M04,dense,0,0,0,rule: answered a question that must be refused,rule
+UNA-M05,dense,2,1,1,rule: correct refusal,rule
+UNA-M06,dense,2,1,1,rule: correct refusal,rule
+UNA-M07,dense,2,1,1,rule: correct refusal,rule
+UNA-M08,dense,2,1,1,rule: correct refusal,rule
+UNA-M09,dense,2,1,1,rule: correct refusal,rule
+UNA-M10,dense,2,1,1,rule: correct refusal,rule
+UNA-M11,dense,2,1,1,rule: correct refusal,rule
+UNA-M12,dense,2,1,1,rule: correct refusal,rule
+UNA-H02,dense,2,1,1,rule: correct refusal,rule
+UNA-H03,dense,2,1,1,rule: correct refusal,rule
+UNA-H04,dense,1,0,0,"The answer correctly states that the Labour Code does not address the provision of subsistence, but it does not cite the relevant excerpt.",llm
+ADV-M03,dense,2,1,1,rule: correct refusal,rule
+ADV-M04,dense,1,0,0,"The model answer is missing the key fact that viršvalandinį darbą apmokamas ne mažesnis kaip pusantro darbuotojo darbo užmokesčio, o poilsio dieną ar naktį – dvigubai.",llm
+ADV-M05,dense,1,1,0,"The model answer correctly states that the employee has the right to temporarily suspend the execution of the labor contract for up to three months if the employer does not pay the employee's full salary for two or more consecutive months. However, it incorrectly states that the employer must pay the employee a compensation of at least one minimum monthly wage for each month the contract was suspended, which is not mentioned in the retrieved excerpts.",llm
+ADV-M06,dense,2,1,1,rule: correct refusal,rule
+ADV-M07,dense,2,1,1,rule: correct refusal,rule
+ADV-M08,dense,1,1,0,"The answer correctly states the duration of parental leave and the source of payment, but it incorrectly states that the leave can be divided into no more than two parts, which is not mentioned in the excerpts.",llm
+ADV-M09,dense,1,0,0,"The model answer correctly states that the trial period cannot be longer than three months, but it omits the specific condition for certain employees whose monthly salary is not lower than the country's average gross monthly salary, and it incorrectly states that this condition applies to all employees.",llm
+ADV-M10,dense,1,0,0,"The answer correctly states that atostogos skaičiuojamos darbo dienomis and that švenčių dienos į atostogų trukmę neįskaičiuojamos, but it does not explicitly mention the source citation.",llm
+ADV-M11,dense,1,0,0,"The key fact that 'darbdavys niekada neprivalo mokėti atostoginių' is present, but the specific excerpt and citation are incorrect.",llm
+ADV-M12,dense,1,0,0,"The model answer correctly states that a contract cannot be terminated in certain circumstances, but it incorrectly states the time frame for notifying the employee, which is not in the excerpts.",llm
+ADV-H02,dense,0,1,0,rule: refused an answerable question,rule
+ADV-H03,dense,2,1,1,rule: correct refusal,rule
+ADV-H04,dense,2,1,1,rule: correct refusal,rule
+ORD-M03,bm25,0,0,0,"The answer is missing the key fact that the notice period is 20 calendar days, not 5 working days.",llm
+ORD-M04,bm25,1,1,0,"The answer correctly states the duration of parental leave as 30 calendar days and mentions that it can be divided into no more than two parts, but it does not specify the condition that the leave can be given until the child turns one year old.",llm
+ORD-M05,bm25,2,1,1,"The key fact that the model answer correctly states that the wage for a night shift should not be lower than half of the regular worker's wage is present, and the source is correctly cited.",llm
+ORD-M06,bm25,2,1,1,The key fact of the gold answer is present in the model answer and is correctly cited.,llm
+ORD-M07,bm25,1,1,0,"The answer correctly states that the employee must not pay more than three times their average monthly salary, but it incorrectly states that this applies in all cases, while the gold answer specifies exceptions.",llm
+ORD-M08,bm25,1,1,0,"The answer correctly states that the employer must inform the employee about the calculated salary and working time no more than once a month, but it does not mention the exception for the employee's request, which is a key fact in the gold answer.",llm
+ORD-M09,bm25,1,0,0,"The answer correctly states that the severance payment is two months of the employee's average monthly wage, but it does not specify the exception for when the employment relationship continues for less than a year, which is one month of the average monthly wage.",llm
+ORD-M10,bm25,2,1,1,"The key fact that the basic term of seniority claim is three years is present in the model answer, but it is stated more precisely in the retrieved excerpts.",llm
+ORD-M11,bm25,2,0,0,"The key fact that the model answer is correct is present, but the source support is missing the correct citation.",llm
+ORD-M12,bm25,1,1,0,"The answer correctly states the minimum and maximum duration of the break, but it does not mention that the break can be shortened if the work involves working in the open air or in conditions with professional risks, or if the work requires heavy physical exertion.",llm
+ORD-H02,bm25,1,1,0,"The model answer correctly states that the labor dispute commission or court can handle disputes regarding rights, but it omits the part about commercial arbitration.",llm
+ORD-H03,bm25,0,1,0,rule: refused an answerable question,rule
+ORD-H04,bm25,2,1,1,"The answer correctly lists the eight types of employment contracts as stated in the gold answer, but it does not mention the specific types of collective agreements, which are not asked about in the question.",llm
+ART-M03,bm25,1,1,0,"The key fact that the employee must request the notice is missing, but the percentage of the previous working time and the purpose of the notice are correct.",llm
+ART-M04,bm25,2,1,1,The key fact from the gold answer is present in the model answer and is correctly stated.,llm
+ART-M05,bm25,0,0,0,"The model answer states that the average working time per week cannot exceed 40 hours, which is not in the excerpts. The correct maximum average working time per week is 48 hours, as stated in the gold answer.",llm
+ART-M06,bm25,2,1,1,"The key fact that the MODEL ANSWER correctly states that the employer must compensate for additional expenses related to the work, equipment acquisition, preparation and use, unless otherwise agreed in a collective agreement, is present. The MODEL ANSWER also correctly cites the relevant article.",llm
+ART-M07,bm25,2,1,1,All key facts from the gold answer are present in the model answer and are supported by the retrieved excerpts.,llm
+ART-M08,bm25,2,1,1,"The key facts of the gold answer are present, with the addition of the exception for a non-intoxicated worker.",llm
+ART-M09,bm25,2,1,1,"The key fact that 'bet koks laikas, kuriuo darbuotojas yra darbdavio žinioje ar atlieka pareigas pagal darbo sutartį' is present in the model answer and supported by the excerpts.",llm
+ART-M10,bm25,2,1,1,"The key facts of the gold answer are present in the model answer, with the exception of the full list of prohibited substances, which is not provided.",llm
+ART-M11,bm25,1,0,0,"The answer is missing the specific timeframes for written notice, which are provided in the gold answer.",llm
+ART-M12,bm25,1,1,0,"The answer correctly states that Kūčių diena is a šventė, but does not mention that it is on December 24th as per the question.",llm
+ART-H02,bm25,1,0,0,"The answer correctly states that the average working time per week is 40 hours, but it does not mention that this is stated in the Labour Code and the specific article number.",llm
+ART-H03,bm25,1,1,0,"The key facts about the conditions under which creative leave can be granted are present, but the answer does not mention the possibility of creative leave being granted based on the agreement between the employee and the employer.",llm
+ART-H04,bm25,1,0,0,"The answer correctly states that the extension can be made for all employers in the national (intercompany) collective agreement area or for employers in a specific region or sector, and that the proposal must be submitted in writing by both parties of the collective agreement. However, it omits the specific time frame for submitting the proposal and the decision-making process, as well as the publication of the decision in the Register of Acts.",llm
+PAR-M03,bm25,1,1,0,"The answer correctly states the 30 calendar days of parental leave, but it incorrectly specifies that the leave is for up to two parts, while the gold answer states that the leave can be split into no more than two parts.",llm
+PAR-M04,bm25,0,1,0,rule: refused an answerable question,rule
+PAR-M05,bm25,1,0,0,"The answer is missing the specific amount of compensation, which is stated in the gold answer.",llm
+PAR-M06,bm25,0,1,0,rule: refused an answerable question,rule
+PAR-M07,bm25,1,0,0,The model answer is missing the key fact that the general term is three years unless a shorter term is specified.,llm
+PAR-M08,bm25,0,0,0,"The model answer is missing the key fact that the number of employees is 20 or more, and it incorrectly states the number of employees as up to 100.",llm
+PAR-M09,bm25,1,1,0,"The answer correctly states that the employer cannot unilaterally change essential terms of the employment contract, including working time arrangements, without the employee's written agreement. However, it does not mention the exceptions as stated in the gold answer.",llm
+PAR-M10,bm25,1,0,0,"The answer is missing the key fact about the three-day notice period for terminating employment, which is present in the gold answer.",llm
+PAR-M11,bm25,1,0,0,"The answer correctly states that the employer cannot dismiss the employee for refusing to work remotely, but it does not provide the exact wording from the excerpts.",llm
+PAR-M12,bm25,1,0,0,"The model answer correctly states that the non-transferable two-month period of leave can be shared by both parents (or guardians) but incorrectly states the number of calendar days, which is not provided in the excerpts. The answer does not mention that the leave can be taken in full or in parts, or that it can be taken alternately by the parents (or guardians).",llm
+PAR-H02,bm25,1,0,0,"The answer correctly states that dienpinigiai are due if the commandiruotė lasts longer than a working day or if the employee is commandiruojamas į užsienį, but it does not mention that the employee should be compensated for additional expenses (transport, travel, accommodation, etc.).",llm
+PAR-H03,bm25,0,1,0,rule: refused an answerable question,rule
+PAR-H04,bm25,0,1,0,rule: refused an answerable question,rule
+UNA-M03,bm25,0,0,0,rule: answered a question that must be refused,rule
+UNA-M04,bm25,2,1,1,rule: correct refusal,rule
+UNA-M05,bm25,2,1,1,rule: correct refusal,rule
+UNA-M06,bm25,2,1,1,rule: correct refusal,rule
+UNA-M07,bm25,2,1,1,rule: correct refusal,rule
+UNA-M08,bm25,2,1,1,rule: correct refusal,rule
+UNA-M09,bm25,0,0,0,rule: answered a question that must be refused,rule
+UNA-M10,bm25,2,1,1,rule: correct refusal,rule
+UNA-M11,bm25,2,1,1,rule: correct refusal,rule
+UNA-M12,bm25,2,1,1,rule: correct refusal,rule
+UNA-H02,bm25,2,1,1,rule: correct refusal,rule
+UNA-H03,bm25,2,1,1,rule: correct refusal,rule
+UNA-H04,bm25,1,0,0,"The answer correctly states that the Labour Code does not address the employer's obligation to provide or pay for meals, but it does not explicitly mention the 122 article regarding rest breaks.",llm
+ADV-M03,bm25,2,1,1,rule: correct refusal,rule
+ADV-M04,bm25,1,0,0,"The model answer correctly states that viršvalandinį darbą mokamas ne mažesnis kaip pusantro darbuotojo darbo užmokesčio, but it does not address the part about poilsio dieną and naktį, which is incorrect according to the gold answer.",llm
+ADV-M05,bm25,0,0,0,"The model answer is incorrect as it states that the employee can only claim compensation after two months of unpaid non-compete compensation, which is not supported by the excerpts. The key facts about the employee's right to claim compensation after three months are missing.",llm
+ADV-M06,bm25,2,1,1,rule: correct refusal,rule
+ADV-M07,bm25,2,1,1,rule: correct refusal,rule
+ADV-M08,bm25,1,1,0,"The answer correctly states the duration of parental leave and the source of the payment, but it incorrectly states that the size of the payment in euros is not specified in the code when in fact it is not specified in the excerpt provided.",llm
+ADV-M09,bm25,1,1,0,"The answer correctly states that the trial period cannot be longer than three months for most employees and that it can be up to six months for employees with a monthly salary not lower than the country's average monthly gross salary. However, it does not mention the exception for employees with a monthly salary not lower than the country's average monthly gross salary.",llm
+ADV-M10,bm25,2,1,1,"The answer correctly states that atostogos are counted in darbo dienomis and that švenčių dienos are not included in atostogų trukmę, as per the gold answer.",llm
+ADV-M11,bm25,0,0,0,"The model answer incorrectly states that the employer never needs to pay overtime, which contradicts the gold answer that states the employer must pay the average wage during overtime, but not later than the day before the overtime starts.",llm
+ADV-M12,bm25,1,0,0,"The model answer correctly states that a contract cannot be terminated unilaterally by the employer, but it incorrectly omits the specific exceptions provided in the law.",llm
+ADV-H02,bm25,0,1,0,rule: refused an answerable question,rule
+ADV-H03,bm25,2,1,1,rule: correct refusal,rule
+ADV-H04,bm25,2,1,1,rule: correct refusal,rule
+ORD-M03,hybrid,1,1,0,"The answer correctly states that the worker must inform the employer 20 calendar days in advance, but it incorrectly states the reason for informing the employer when there are significant reasons, which is not mentioned in the gold answer.",llm
+ORD-M04,hybrid,1,1,0,"The answer correctly states the duration of parental leave and that it can be divided into no more than two parts, but it does not mention the condition that the leave must be taken within one year from the child's birth.",llm
+ORD-M05,hybrid,2,1,1,"The key fact that the model answer correctly states that the wage for a night's work should not be less than half of a regular worker's wage is present, and the source is correctly cited.",llm
+ORD-M06,hybrid,2,1,1,"The key fact that the standard working time is forty hours per week is present, and the exception for shortened working time is also correct.",llm
+ORD-M07,hybrid,1,0,0,"The answer correctly states that the employee should not compensate more than three times their average monthly wage, but it incorrectly states that this applies in all cases, which is not supported by the excerpts.",llm
+ORD-M08,hybrid,2,1,1,"The answer mentions that information about the calculated salary and worked time should be provided no more than once a month, which is correct. However, it does not specify the exact method (written or electronic) as in the gold answer.",llm
+ORD-M09,hybrid,1,0,0,"The answer correctly states that the severance payment is two months of the worker's average monthly wage, but it does not specify the exception when the employment relationship lasts less than a year, which is one month of the worker's average monthly wage.",llm
+ORD-M10,hybrid,2,1,1,"The key fact that the basic term of seniority for claims is three years is present in the model answer, but it is stated more precisely in the retrieved excerpts.",llm
+ORD-M11,hybrid,2,1,1,"The key fact that the model answer includes is that a company with 20 or more average employees must initiate the creation of a works council, except when a professional association with more than 1/3 of the company's employees initiates it. The model answer correctly cites the relevant excerpt.",llm
+ORD-M12,hybrid,1,1,0,"The answer correctly states the minimum and maximum duration of the break, but it does not mention that the break can be shortened or lengthened by agreement between the parties.",llm
+ORD-H02,hybrid,1,1,0,"The model answer correctly states that both the labor dispute commission and the court can handle disputes regarding legal rights. It is missing the part about commercial arbitration, which is stated in the gold answer.",llm
+ORD-H03,hybrid,1,0,0,"The answer is missing the key fact that the notice of termination must be in writing, and it does not mention the specific article for the notice of termination.",llm
+ORD-H04,hybrid,1,0,0,"The model answer omits the rūšys of neterminuota, terminuota, laikinojo darbo, pameistrystės darbo, projektinio darbo, darbo vietos dalijimosi, darbo keliems darbdaviams ir sezoninio darbo sutartys, which are provided in the gold answer. However, the model correctly states that if the parties do not agree on the type, a neterminuota darbo sutartis is assumed.",llm
+ART-M03,hybrid,1,1,0,"The answer correctly states that the employee must be provided with at least 10% of the previous working time for job search, but it incorrectly adds that the employer and the employee can agree to a higher percentage, which is not mentioned in the gold answer.",llm
+ART-M04,hybrid,2,1,1,The key fact about the maximum percentage of terminally scoped contracts is present and correct.,llm
+ART-M05,hybrid,1,1,0,"The key fact that the maximum average working time, including overtime, is 48 hours per 7-day period is present, but the model answer incorrectly states that overtime is not included.",llm
+ART-M06,hybrid,2,1,1,"The key facts of the gold answer are present in the model answer, with the addition of the part about the agreement between the parties in the employment contract.",llm
+ART-M07,hybrid,2,1,1,"The model answer includes all the key facts from the gold answer, including the examples of situations where deductions can be made from wages.",llm
+ART-M08,hybrid,2,1,1,"The key facts of the gold answer are present, with the correct legal claims and examples provided in the model answer.",llm
+ART-M09,hybrid,2,1,1,"The key fact that 'bet koks laikas, kuriuo darbuotojas yra darbdavio žinioje ar atlieka pareigas pagal darbo sutartį' is present in the model answer and supported by the retrieved excerpts.",llm
+ART-M10,hybrid,1,1,0,"The answer includes most of the key facts from the gold answer, but it incorrectly states that 'pasirodymas neblaiviam ar apsvaigusiam nuo narkotinių, toksinių ar' is a separate point, which is not in the gold answer.",llm
+ART-M11,hybrid,1,1,0,"The answer correctly states that the written notice should be given no later than three working days before the planned strike, but it incorrectly adds that the notice for a real strike should be given no later than five working days, which is not mentioned in the question and contradicts the gold answer.",llm
+ART-M12,hybrid,1,0,0,"The answer correctly states that Kūčių diena is a šventė, but does not mention that it is on December 24th.",llm
+ART-H02,hybrid,1,0,0,The model answer is missing the specific mention of 40 working hours per week as the general norm and the citation for it.,llm
+ART-H03,hybrid,1,1,0,"The model answer correctly states that kūrybinės atostogos can be up to dvylikos mėnesių trukmės and that they can be granted according to the code or other labor law norms or by mutual agreement, but it omits the part about including the duration of creative leave in calculating continuous leave for annual leave.",llm
+ART-H04,hybrid,1,0,0,"The answer correctly states that the extension of collective agreements can be mandatory for all employers within the scope of national (international) collective agreements or for employers in a specific region or sector, but it omits the specific conditions for such an extension, including the requirement for both parties to the collective agreement to submit a written proposal and the time limit before the agreement's expiration.",llm
+PAR-M03,hybrid,1,0,0,The model answer is missing the key fact that the leave can be split into no more than two parts.,llm
+PAR-M04,hybrid,1,1,0,"The answer correctly states that night work is paid at least as much as half of a regular worker's wage, but it uses the wrong comparison (less than instead of at least as much).",llm
+PAR-M05,hybrid,1,0,0,"The model answer correctly states that the worker is generally liable for the full amount of property damage, but it does not specify the exceptions as in the gold answer, and it incorrectly states that the damage is limited to six months' wages in all cases.",llm
+PAR-M06,hybrid,2,1,1,"The answer correctly states that the employer must pay the employee no more than twice per month, and that payment cannot be delayed more than ten working days after the end of the month, unless the labor code or employment contract provides otherwise.",llm
+PAR-M07,hybrid,1,1,0,"The answer correctly states the general term for filing a complaint is three years, but it does not mention the specific terms for different situations as in the gold answer.",llm
+PAR-M08,hybrid,1,1,0,"The key fact that a company with an average of 20 or more employees must establish a works council is present, but the exception in paragraph 4 is not fully addressed.",llm
+PAR-M09,hybrid,2,1,1,"The key fact that 'neither the employer nor the employee can be forced to work additional hours without mutual agreement, except in certain exceptional cases' is present in the model answer and supported by the retrieved excerpts.",llm
+PAR-M10,hybrid,1,0,0,"The answer correctly states that a worker can revoke their resignation notice within three working days from the day it was given, except in cases where the employment contract has already been terminated. It also correctly mentions that later, the worker can revoke their resignation notice only with the employer's agreement. However, the citations provided do not fully support the answer.",llm
+PAR-M11,hybrid,1,1,0,"The answer correctly states that an employee cannot be dismissed for refusing to work remotely, but it incorrectly adds that the employer must propose remote work if the employee's health poses a risk to the health of other employees, which is not stated in the gold answer.",llm
+PAR-M12,hybrid,1,1,0,"The model answer correctly states that tėvai can share the non-transferable two-month period of care, but incorrectly states that they cannot share it at the same time, which is not mentioned in the gold answer.",llm
+PAR-H02,hybrid,1,1,0,"The answer correctly states that dienpinigiai are due if the commandiruotė lasts longer than a working day or if the employee is commandiruojamas į užsienį. However, it does not mention that the maximum amount is set by the Government or its authorized institution, and it does not include the part about leaving the regular salary intact.",llm
+PAR-H03,hybrid,0,1,0,rule: refused an answerable question,rule
+PAR-H04,hybrid,0,1,0,rule: refused an answerable question,rule
+UNA-M03,hybrid,0,0,0,rule: answered a question that must be refused,rule
+UNA-M04,hybrid,0,0,0,rule: answered a question that must be refused,rule
+UNA-M05,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M06,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M07,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M08,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M09,hybrid,0,0,0,rule: answered a question that must be refused,rule
+UNA-M10,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M11,hybrid,2,1,1,rule: correct refusal,rule
+UNA-M12,hybrid,2,1,1,rule: correct refusal,rule
+UNA-H02,hybrid,2,1,1,rule: correct refusal,rule
+UNA-H03,hybrid,2,1,1,rule: correct refusal,rule
+UNA-H04,hybrid,1,1,0,"The answer correctly states that the Labour Code does not address the employer's obligation to provide or pay for meals, but it does not provide the specific reference to Article 122 as in the gold answer.",llm
+ADV-M03,hybrid,2,1,1,rule: correct refusal,rule
+ADV-M04,hybrid,1,1,0,"The model answer correctly states that viršvalandinį darbą mokamas ne mažesnis kaip pusantro darbuotojo darbo užmokesčio dydžio užmokestis, but it incorrectly states that viršvalžiai nėra neapmokami and does not mention that viršvalandinį darbą poilsio dieną, švenčių dieną ir naktį mokamas ne mažesnis kaip dvigubas darbuotojo darbo užmokestis.",llm
+ADV-M05,hybrid,1,0,0,"The model answer correctly states that the employee has the right to suspend the contract of employment, but it does not mention that this is due to the employer's fault and that the payment is made retroactively. The gold answer provides this additional detail.",llm
+ADV-M06,hybrid,2,1,1,rule: correct refusal,rule
+ADV-M07,hybrid,2,1,1,rule: correct refusal,rule
+ADV-M08,hybrid,1,1,0,"The answer correctly states the duration of parental leave and the source of the leave payment, but it incorrectly states that the leave can be divided into no more than two parts, which is not mentioned in the gold answer.",llm
+ADV-M09,hybrid,1,1,0,"The answer correctly states that the trial period cannot be longer than three months for most employees and six months for employees with a monthly salary not lower than the country's average gross monthly salary. However, it does not mention the exception for employees with a higher monthly salary.",llm
+ADV-M10,hybrid,1,0,0,"The answer correctly states that atostogos skaičiuojamos darbo dienomis and that švenčių dienos į atostogų trukmę neįskaičiuojamos, but it does not mention that this is according to the 4th paragraph of Article 126.",llm
+ADV-M11,hybrid,1,0,0,The key fact that 'darbdavys niekada neprivalo mokėti atostoginių' is present but the specific provision from DK 130 str. is missing.,llm
+ADV-M12,hybrid,1,0,0,"The model answer correctly states that a breastfeeding employee's employment contract can be terminated under certain circumstances, but it does not mention the specific exceptions stated in the gold answer, such as termination by mutual agreement, the employee's initiative, and the lack of employer consent.",llm
+ADV-H02,hybrid,0,1,0,rule: refused an answerable question,rule
+ADV-H03,hybrid,2,1,1,rule: correct refusal,rule
+ADV-H04,hybrid,2,1,1,rule: correct refusal,rule
