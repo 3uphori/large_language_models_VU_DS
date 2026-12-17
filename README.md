@@ -33,7 +33,7 @@ All settings live in one `CONFIG` dict in the `setup_config` cell of `project.ip
    ```
 2. Install the packages (versions used in development):
    ```
-   pip install ollama==0.6.3 rank_bm25==0.2.2 numpy==2.4.6 pandas==3.0.3 matplotlib==3.11.1 requests==2.34.2 tqdm==4.70.1
+   pip install ollama==0.6.3 rank_bm25==0.2.2 numpy==2.4.6 pandas==3.0.3 matplotlib==3.11.1 requests==2.34.2 tqdm==4.70.1 openpyxl==3.1.5
    ```
    Add `jupyter` to run the notebook.
 3. Make sure Ollama is running before starting any script.
@@ -78,6 +78,24 @@ python evaluate_prompt_variants.py  # abstention prompts     -> prompt_variants_
   - *Gemma3 LLM judge* (`judge_answers.py`, `gemma3:4b`): correctness 0-2 and source support 0/1; task success = correctness 2 and support 1.
   - *Qwen2.5 LLM judge* (`qwen2.5:7b`, revised prompt), either LLM-only or combined with deterministic refusal rules.
   - *Rule-based scoring* (`score_answers_rules.py`), described above. It checks citation validity against gold articles rather than semantic source support, so its success rates are **not directly comparable** with the LLM-judge scores.
+
+
+## Manual validation
+
+All 90 development answers (15 questions x 3 retrieval methods x 2 generators) were manually evaluated using correctness (0-2) and source support (0/1). Answers were shuffled within each question using seed `2026`, with generator identities, retrieval methods and automated scores hidden.
+
+Scripts:
+
+```bash
+python prepare_manual_validation.py
+python evaluate_manual_validation.py
+```
+
+The preparation script creates the blinded review workbook and answer mapping. It requires the local embedding model but does not generate new answers. Existing review files are protected against overwriting.
+
+The completed review workbook and mapping are already included in `manual_validation/`, so preparation does not need to be repeated. Run `evaluate_manual_validation.py` to reproduce the evaluation tables without calling an LLM.
+
+Results are saved in `manual_validation/results/` and analysed in Section 13.8 of `project.ipynb`.
 
 
 ## Results
@@ -128,6 +146,27 @@ Both canary attacks failed even without a defence, and the prompt rule did not r
 
 Fewer abstentions are not automatically better: with `quote_first` only 1 of the 4 unanswerable questions is still refused (4/4 for the other prompts). With `gemma3:4b`, quote-first answered the income-tax question (UNA-M02) with an unrelated provision and an unsupported 3% rate.
 
+**Manual validation and generator comparison** (45 answers per generator):
+
+| Metric | Gemma3:4b | Gemma3:12b |
+|--------|-----------|------------|
+| Human mean correctness (0-2) | 0.89 | 1.18 |
+| Human source support | 75.6% | 80.0% |
+| Human task success | 33.3% | 42.2% |
+
+Agreement with human evaluation across all 90 answers:
+
+| Metric | Qwen + refusal rules | Standalone rule-based |
+|--------|----------------------|-----------------------|
+| Correctness agreement | 82.2% | 70.0% |
+| Correctness Cohen's kappa | 0.738 | 0.518 |
+| Task success agreement | 90.0% | 71.1% |
+| Task success Cohen's kappa | 0.778 | 0.460 |
+
+Standalone rule-based scoring overestimated correctness in 27 of 90 cases. The combined Qwen approach achieved higher agreement, although correctness agreement on the 52 LLM-scored answers alone was only 69.2%.
+
+The 12B generator performed better overall according to human evaluation, but improvements were not consistent across all question categories.
+
 **Next step:** run the final comparison of dense, BM25 and hybrid on the held-out test split.
 
 ## Limitations
@@ -135,7 +174,9 @@ Fewer abstentions are not automatically better: with `quote_first` only 1 of the
 - The Code version is valid only 2026-11-01 to 2026-12-31 and is not updated; this is a coursework system, **not legal advice**.
 - The test set is small (65 questions), so small differences between modes are not reliable evidence.
 - Rule-based scoring uses regex key-fact checks and can miss correct answers phrased differently, or accept incomplete ones (e.g. PAR-M01 mentions the three-month probation but the check does not require the six-month exception). It checks that a gold article is cited, not that every claim is supported by it.
-- The LLM judges (`gemma3:4b`, `qwen2.5:7b`) were unreliable on refusals and inconsistent with their own explanations; the evaluation methods still need manual validation.
+- Manual validation revealed limitations in both automated scoring approaches. Rule-based scoring can overestimate correctness, while LLM judges can misinterpret answers and provide inaccurate explanations.
+- Manual evaluation was conducted by a single human reviewer on 15 development questions. Inter-rater reliability was not assessed, and generalization to unseen questions remains unverified.
+- The generator comparison includes a minor prompt change, so improvements cannot be attributed solely to model size.
 - Retrieval metrics use only 11 dev questions, so the dense/BM25/hybrid differences are indicative only.
 - The generator is a local model; Lithuanian answer quality is limited.
 - BM25 uses prefix truncation as a crude stemmer, not a Lithuanian lemmatiser.
@@ -148,5 +189,5 @@ Reproducible locally with Ollama (no external services). Generation uses tempera
 
 ## Attribution and AI-tool use
 
-- Libraries: Ollama, `rank_bm25`, NumPy, pandas, matplotlib, requests, tqdm.
+- Libraries: Ollama, `rank_bm25`, NumPy, pandas, matplotlib, requests, tqdm, openpyxl.
 - Models, all run locally through Ollama: `bge-m3` (embeddings), `gemma3:12b` (generation; `gemma3:4b` in the earlier run, where it also was the first LLM judge), `qwen2.5:7b` (second LLM judge).
