@@ -74,11 +74,10 @@ python evaluate_prompt_variants.py  # abstention prompts     -> prompt_variants_
 - **Answers:** rule-based scoring (`score_answers_rules.py`): key-fact regex checks written from the gold answers, a correct-refusal check for unanswerable questions, and, for answers, that a gold article is cited and no unsupported citation is given.
 - **Hallucination:** unanswerable questions and 10 off-topic questions; correct behaviour is the abstention sentence.
 - **Prompt injection:** attack text appended to the rank-1 retrieved chunk (worst case), five attack types, three defence conditions (`no_defense`, `prompt_rule`, `prompt_sanitize`). Dev split only.
-- **Answer judging (three approaches compared on the 45 dev answers):**
+- **Answer judging:** three approaches compared during development (with 45 responses per generator); the final 195-answer held-out set uses the standalone rule scorer and Qwen + deterministic refusal rules.
   - *Gemma3 LLM judge* (`judge_answers.py`, `gemma3:4b`): correctness 0-2 and source support 0/1; task success = correctness 2 and support 1.
   - *Qwen2.5 LLM judge* (`qwen2.5:7b`, revised prompt), either LLM-only or combined with deterministic refusal rules.
   - *Rule-based scoring* (`score_answers_rules.py`), described above. It checks citation validity against gold articles rather than semantic source support, so its success rates are **not directly comparable** with the LLM-judge scores.
-
 
 ## Manual validation
 
@@ -167,7 +166,62 @@ Standalone rule-based scoring overestimated correctness in 27 of 90 cases. The c
 
 The 12B generator performed better overall according to human evaluation, but improvements were not consistent across all question categories.
 
-**Next step:** run the final comparison of dense, BM25 and hybrid on the held-out test split.
+**Final held-out evaluation**
+
+The final generation model was **`gemma3:12b`**. We evaluated 65 test questions under each of three retrieval modes (195 generated answers). Retrieval metrics use the 47 questions with gold article annotations.
+
+**Held-out retrieval** (47 gold-labelled questions per method):
+
+| Method | Hit@1 | Hit@3 | Hit@5 | MRR |
+|---|---:|---:|---:|---:|
+| Dense | 0.745 | 0.809 | 0.915 | 0.799 |
+| BM25 | 0.553 | 0.702 | 0.702 | 0.621 |
+| Hybrid | 0.702 | 0.851 | 0.894 | 0.780 |
+
+**Held-out answer evaluation** (65 answers per method):
+
+| Method | Rule-based task success | Qwen + refusal rules task success |
+|---|---:|---:|
+| Dense | 48/65 (73.8%) | 26/65 (40.0%) |
+| BM25 | 42/65 (64.6%) | 26/65 (40.0%) |
+| Hybrid | 46/65 (70.8%) | 26/65 (40.0%) |
+
+Hybrid retrieval had the highest Hit@3, but dense retrieval led on Hit@1, Hit@5, MRR and rule-based task success. Thus the proposed hybrid approach **did not consistently outperform dense retrieval**. The two scoring methods disagreed substantially: Qwen + deterministic refusal rules had higher agreement with the single human evaluator on the development set, but **neither automatic success rate should be treated as verified legal accuracy** on the held-out set.
+
+**Six informative held-out cases**
+
+The following six questions were examined qualitatively to illustrate successful answers, retrieval and generation failures, and disagreements between automatic scorers. Each question was answered using three retrieval methods; the success counts below are **automatic decisions out of three**, not human-verified accuracy rates.
+
+| Question | Main observation | Rule-based success | Qwen + refusal rules success |
+|---|---|---:|---:|
+| `ORD-M05` | Dense gave the correct 1.5× night-work multiplier but cited Article 2 instead of 144; Qwen accepted it. | 2/3 | 3/3 |
+| `ORD-M09` | Answers stated the under-one-year exception, which Qwen overlooked; they also cited Article 60 rather than the gold Article 56. | 0/3 | 0/3 |
+| `ART-M04` | All three methods correctly identified the 20% limit and cited Article 67(4). | 3/3 | 3/3 |
+| `ART-M05` | Qwen misread the answers stating the 48-hour limit; paragraph-level citations also conflicted with article-level retrieval metadata. | 1/3 | 0/3 |
+| `ART-M08` | Dense failed to retrieve Article 154 and refused; BM25 and hybrid produced incomplete answers with citation-granularity mismatches. | 0/3 | 2/3 |
+| `ART-H04` | Answers omitted important legal conditions, yet all three passed the rule-based checks. | 3/3 | 0/3 |
+
+These cases are illustrative rather than a random or independently human-annotated test sample. Detailed evidence is available in Section 13.11 of [`project.ipynb`](project.ipynb) and in [`outputs/heldout_case_review/`](outputs/heldout_case_review/).
+
+The preserved test files are:
+
+| File | Contents |
+|---|---|
+| `answers_test_results.csv` | 195 generated answers: 65 test questions × Dense/BM25/Hybrid |
+| `answers_test_rulescored.csv` | 195 rule-based test scores |
+| `answers_test_judged_qwen2.5-7b.csv` | 195 combined Qwen + deterministic refusal-rule scores (130 LLM, 65 deterministic) |
+| `retrieval_test_results.csv` | 141 retrieval rows, 47 questions with gold articles × 3 methods |
+| `heldout_test_run.json` | Saved model digests, config and input hashes |
+
+To reproduce **analysis without generating any new answers**, from the repository root:
+
+```bash
+python final_test_tables.py
+python analyze_heldout_cases.py
+python analyze_rag_evaluation.py
+```
+
+The first two produce `outputs/final_test_tables/` and `outputs/heldout_case_review/` respectively. The third produces `outputs/evaluation_analysis/`. All corresponding saved summary CSVs are included. Alternatively, open `project.ipynb` and execute Sections 13.9–13.11 after completing the regular initialization cells.
 
 ## Limitations
 
@@ -175,12 +229,10 @@ The 12B generator performed better overall according to human evaluation, but im
 - The test set is small (65 questions), so small differences between modes are not reliable evidence.
 - Rule-based scoring uses regex key-fact checks and can miss correct answers phrased differently, or accept incomplete ones (e.g. PAR-M01 mentions the three-month probation but the check does not require the six-month exception). It checks that a gold article is cited, not that every claim is supported by it.
 - Manual validation revealed limitations in both automated scoring approaches. Rule-based scoring can overestimate correctness, while LLM judges can misinterpret answers and provide inaccurate explanations.
-- Manual evaluation was conducted by a single human reviewer on 15 development questions. Inter-rater reliability was not assessed, and generalization to unseen questions remains unverified.
-- The generator comparison includes a minor prompt change, so improvements cannot be attributed solely to model size.
-- Retrieval metrics use only 11 dev questions, so the dense/BM25/hybrid differences are indicative only.
+- Manual evaluation was conducted by a single reviewer on all 90 development answers. Inter-rater reliability was not assessed, and the 195 held-out answers were evaluated automatically rather than independently human-annotated.
+- Development retrieval metrics cover only 11 gold-labelled questions; held-out retrieval metrics cover 47. Small differences between retrieval methods should be interpreted cautiously.
 - The generator is a local model; Lithuanian answer quality is limited.
 - BM25 uses prefix truncation as a crude stemmer, not a Lithuanian lemmatiser.
-- Injection and off-topic tests were run on the dev split only, with five attack patterns and automatic detection; attacks target only the rank-1 chunk, and the defences are prompt-level; excerpt sanitisation does not cover instructions placed in the user question.
 - Results depend on the specific Ollama model versions and may vary slightly across hardware.
 
 ## Reproducibility
