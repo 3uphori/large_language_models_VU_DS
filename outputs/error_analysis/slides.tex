@@ -1,0 +1,28 @@
+% Include in a Beamer document from the repository root with \input{outputs/error_analysis/slides}.
+\begin{frame}{Failure attribution}
+    \centering
+    \includegraphics[width=0.95\linewidth,height=0.47\textheight,keepaspectratio]
+        {outputs/error_analysis/figures/04_failure_attribution.pdf}
+
+    \begin{itemize}
+        \item Incorrect or incomplete answers accounted for
+        \textbf{13 of 26 failures} with 12B.
+        \item When retrieval found the reference article,
+        \textbf{7 of 27} answers from 12B passed human review.
+        \item Only 1 of 9 paraphrase answers passed with 12B.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Resource usage and answer quality}
+    \centering
+    \includegraphics[width=0.95\linewidth,height=0.47\textheight,keepaspectratio]
+        {outputs/error_analysis/figures/09_tokens_and_latency.pdf}
+
+    \begin{itemize}
+        \item Across all experiments, 666 generator calls used
+        1.38 million tokens and 135.6 minutes.
+        \item The 12B run took \textbf{6.1 times as long} as 4B.
+        \item On 45 paired development cases, human-assessed
+        success rose from \textbf{33.3\% to 42.2\%}.
+    \end{itemize}
+\end{frame}

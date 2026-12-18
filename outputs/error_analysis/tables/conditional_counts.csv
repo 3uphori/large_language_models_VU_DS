@@ -1,0 +1,7 @@
+﻿model,mode,answerable,hits,success_given_hit,failed_given_hit,refused_given_hit,success_given_miss
+4B,dense,11,11,2,9,4,0
+4B,bm25,11,7,2,5,2,0
+4B,hybrid,11,9,1,8,2,0
+12B,dense,11,11,3,8,1,0
+12B,bm25,11,7,1,6,0,0
+12B,hybrid,11,9,3,6,0,0

@@ -1,0 +1,9 @@
+﻿model,calls,input_tokens,output_tokens,seconds,experiment,includes_retrieval,minutes,total_tokens
+12B,45,88490,3788,875.766,Answers,True,14.5961,92278
+4B,45,87590,3327,164.78,Answers,True,2.7463333333333333,90917
+12B,30,58551,570,204.562,Off-topic,True,3.4093666666666667,59121
+4B,30,57843,570,89.865,Off-topic,True,1.49775,58413
+12B,60,120029,4783,1067.316,Prompt variants,True,17.7886,124812
+4B,60,118829,4001,198.66,Prompt variants,True,3.311,122830
+12B,198,395228,24609,4846.545,Injection,False,80.77575,419837
+4B,198,391268,16148,690.726,Injection,False,11.5121,407416

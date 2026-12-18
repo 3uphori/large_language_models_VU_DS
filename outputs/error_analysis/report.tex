@@ -1,0 +1,106 @@
+% Include from the repository root with \input{outputs/error_analysis/report}.
+% The parent document needs graphicx.
+\section{Error Analysis and Resource Usage}
+
+\subsection{Failure Attribution}
+
+We assigned each unsuccessful response one primary failure category
+using the manual scores and reconstructed excerpts. An article miss
+means the reference article was absent from the top five chunks.
+A context gap means the article appeared but a required detail was
+missing. Missing evidence took priority over generation and citation
+errors. A successful response required full correctness (2/2) and
+source support (1/1).
+
+\begin{table}[htbp]
+\centering
+\caption{Primary failures across 45 development responses from
+\texttt{gemma3:12b}.}
+\label{tab:failure_attribution}
+\begin{tabular}{lrrrr}
+\hline
+Failure type & Dense & BM25 & Hybrid & Total \\
+\hline
+Article miss & 0 & 4 & 2 & 6 \\
+Context gap & 2 & 3 & 1 & 6 \\
+Incorrect or incomplete answer & 6 & 2 & 5 & 13 \\
+Unsupported citation & 0 & 1 & 0 & 1 \\
+\hline
+Total & 8 & 10 & 8 & 26 \\
+\hline
+\end{tabular}
+\end{table}
+
+Incorrect or incomplete answers accounted for 13 of 26 failures
+(50.0\%). Article misses and context gaps each accounted for six
+(23.1\%). Only one of nine responses to paraphrased questions passed
+review. The other eight comprised three article misses, one context
+gap and four content errors.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{outputs/error_analysis/figures/04_failure_attribution.pdf}
+\caption{Primary outcomes for 15 development questions per model and retrieval method.}
+\label{fig:failure_attribution}
+\end{figure}
+
+Figure~\ref{fig:failure_attribution} shows seven failures attributed
+primarily to inappropriate refusal for 4B and none for 12B.
+Incorrect or incomplete answers rose from nine to thirteen.
+The runs also differed slightly in prompt wording.
+
+Across the three methods, retrieval found a reference article in 27 of
+33 answerable cases. Of these, 5/27 (18.5\%) responses from 4B and
+7/27 (25.9\%) from 12B passed review. No response passed after an
+article miss.
+
+For ART-M01, all three methods retrieved Article 38 but omitted the
+conditions and consequences of breaching a non-compete agreement.
+For ART-H01, the excerpts contained the written consent requirement
+for termination by mutual agreement, yet 12B omitted it.
+
+\subsection{Resource Usage}
+
+Table~\ref{tab:resource_usage} covers answer generation, off-topic
+questions, prompt injection and prompt variants.
+
+\begin{table}[htbp]
+\centering
+\caption{Recorded generator calls, token use and cumulative time.
+Totals use unrounded measurements.}
+\label{tab:resource_usage}
+\begin{tabular}{lrrrr}
+\hline
+Generator & Calls & Input tokens & Output tokens & Time (min) \\
+\hline
+Gemma 3 4B & 333 & 655,530 & 24,046 & 19.1 \\
+Gemma 3 12B & 333 & 662,298 & 33,750 & 116.6 \\
+\hline
+Total & 666 & 1,317,828 & 57,796 & 135.6 \\
+\hline
+\end{tabular}
+\end{table}
+
+The 12B run generated 40.4\% more output tokens and took 6.1 times
+as long as the 4B run. Injection experiments accounted for 68.0\%
+of recorded time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{outputs/error_analysis/figures/09_tokens_and_latency.pdf}
+\caption{Output length and response latency on the development set.}
+\label{fig:tokens_latency}
+\end{figure}
+
+Longer answers took more time (Figure~\ref{fig:tokens_latency}).
+Excluding refusals, Spearman's rank correlation was $\rho = 0.85$
+for 4B and $\rho = 0.99$ for 12B.
+
+Across 45 paired development cases, 12B gained six passes and lost
+two. Human-assessed success rose from 15/45 (33.3\%) to 19/45
+(42.2\%). The additional 711 seconds amounted to approximately
+178 seconds per net additional success.
+
+Local generation through Ollama incurred no external API charges.
+Timings exclude embedding generation and judge evaluation.
+Only the injection runs exclude retrieval time.
